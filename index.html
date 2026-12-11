@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saral Phone</title>
+<meta name="claude:search" content="Bilingual English and Hindi landing page for Saral Phone, an Android home screen with big photos and buttons for elderly parents. It shows the app's screens in phone mock-ups, a before-and-after of taps, a day in the life timeline, setup steps, FAQ and an enquiry form. Warm blue and marigold illustrated style, like an app product website.">
+<meta name="description" content="Saral Phone turns any Android phone into big family photos and big buttons for elders: one-tap calls, WhatsApp video, medicine reminders and SOS.">
+<meta property="og:title" content="Saral Phone: a phone your parents can use on their own">
+<meta property="og:description" content="Big family photos, one-tap calls, WhatsApp video, medicine reminders and SOS, on any Android phone.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%231E5AA8'/%3E%3Cpath transform='translate(3.6 3.6) scale(.7)' fill='white' d='M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, warm and tender: a family showing grandparents something that makes life easier
+   IDEA   the app itself: its own blue, green, marigold and terracotta buttons, and its dadi and dada
+   PICTURE dadi and dada under a marigold sun with the real home screen beside them; screens in phone frames
+   COLOUR  deep call-blue hero field, warm paper ground, marigold band; green and red only as the app uses them
+   TYPE    Baloo 2 for titles, Mukta for text: both carry Hindi and English
+   LAYOUT  laptop: hero text beside the scene; below, full-width bands. Phone: title, scene, buttons, then bands stacked */
+:root{color-scheme:light;--bg:light-dark(#F4F1EA,#121210);--card:light-dark(#ffffff,#1d1c19);--ink:light-dark(#1B1B18,#F2EFE8);--soft:light-dark(#4A4840,#B9B4A8);--line:light-dark(#D8D3C6,#3a3832);--hero:light-dark(#1E5AA8,#12396b);--band:light-dark(#F6C66B,#2b2213);--bandInk:light-dark(#2b1d05,#F6E3BD);--blue:#1E5AA8;--green:#0F7A3E;--red:#B3261E;--mari:#E8A33D;--terra:#C2552D;--teal:#2E7D86;--plum:#5B3B8C}
+/* Always the light (white) look, whatever the visitor's device theme is. */
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,"Noto Sans Devanagari",system-ui,sans-serif;overflow-x:clip}
+html[lang=hi] .en,html:not([lang=hi]) .hi{display:none}
+h1,h2,h3{font-family:"Baloo 2",Mukta,system-ui,sans-serif;line-height:1.1;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,5.2vw,64px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,46px);font-weight:800}
+h3{font-size:21px;font-weight:700}
+/* Devanagari matras sit above and below the line: Hindi titles and text need more room between lines. */
+html[lang=hi] h1,html[lang=hi] h2,html[lang=hi] h3{line-height:1.38;letter-spacing:0}
+html[lang=hi] .lede{line-height:1.75}
+html[lang=hi] .hero h1{margin-bottom:6px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}
+.lede{font-size:19px;color:var(--soft);max-width:60ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:0;font:700 18px Mukta,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--mari);outline-offset:3px}
+.btn svg{width:22px;height:22px}
+.go{background:var(--mari);color:#231703}
+.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--hero);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px "Baloo 2",sans-serif;text-decoration:none;white-space:nowrap}
+.logo i{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.logo svg{width:24px;height:24px}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:500}
+.links a{text-decoration:none;opacity:.9;white-space:nowrap}.links a:hover{opacity:1;text-decoration:underline}
+.lang{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:4px}
+.lang button{border:0;background:transparent;color:#fff;font:600 15px Mukta,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:#fff;color:var(--blue)}
+nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+@media(max-width:900px){.links{display:none}.lang{margin-left:auto}}
+.lang .short{display:none}
+@media(max-width:520px){nav .btn span.lbl{display:none}nav .btn{padding:0 14px}nav .wrap{gap:10px}.logo{font-size:20px}.logo i{width:36px;height:36px}.lang .long{display:none}.lang .short{display:inline}}
+/* hero */
+.hero{background:var(--hero);color:#fff;padding-top:clamp(28px,4vw,56px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:end}
+.hero .copy{padding-bottom:clamp(40px,6vw,88px)}
+.hero .lede{color:#dce7f7}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
+.facts li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.12);border-radius:14px;padding:8px 14px;font-weight:500;font-size:15px}
+.facts svg{width:20px;height:20px;flex:none}
+.scene{position:relative;height:clamp(440px,46vw,600px)}
+.sun{position:absolute;left:4%;bottom:-18%;width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#F6C66B 0 38%,#E8A33D 39% 58%,rgba(232,163,61,.45) 59% 100%)}
+.elders{position:absolute;left:0;bottom:0;width:62%}
+.scene .phone{position:absolute;right:2%;bottom:-12%;--w:clamp(230px,21vw,290px);transform:rotate(4deg)}
+.toast{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;color:#1B1B18;border-radius:18px;padding:10px 14px;font-weight:600;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.22);white-space:nowrap}
+.toast .dot{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.toast svg{width:20px;height:20px}
+.toast small{display:block;font-weight:500;color:#4A4840;font-size:13px;line-height:1.2}
+.t1{left:2%;top:8%}.t2{left:28%;top:34%}
+@media(prefers-reduced-motion:no-preference){.toast{animation:float 5s ease-in-out infinite}.t2{animation-delay:-2.5s}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:0}.hero .copy{display:contents}.hero h1{order:1}.hero .lede{order:2}.hero .cta{order:3;margin-top:20px}.scene{order:4;margin-top:8px;overflow:hidden;margin-inline:calc(-1 * max(5vw,16px))}.sun{left:6%}.facts{order:5;margin:0 0 32px;padding-top:20px}.hero{padding-bottom:0}.scene{height:420px}.elders{width:58%}.scene .phone{--w:220px;right:0}.t2{left:24%;top:30%}}
+@media(max-width:420px){.cta .btn{min-height:48px;padding:0 18px;font-size:16px}.hero .lede{font-size:17px}.scene{height:380px}.scene .phone{--w:196px}.toast{font-size:13px;padding:8px 10px}.toast .dot{width:30px;height:30px}}
+/* before / after */
+.cmp{display:grid;gap:18px;margin-top:36px}
+.row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:22px}
+.row h3{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.row h3 b{font-size:30px;color:var(--soft);white-space:nowrap}.row h3 b em{font-style:normal;color:var(--green)}
+.side{display:flex;flex-direction:column;gap:10px}
+.side>span{font-weight:700;font-size:15px;color:var(--soft)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.steps li{display:flex;align-items:center;gap:8px;background:light-dark(#eeeae0,#2a2925);border-radius:14px;padding:6px 12px 6px 6px;font-size:15px}
+.steps li i{width:28px;height:28px;border-radius:50%;background:light-dark(#b9b3a5,#555149);color:#fff;font:700 14px Mukta;font-style:normal;display:grid;place-items:center;flex:none}
+.one{display:flex;align-items:center;gap:14px;background:color-mix(in srgb,var(--green) 12%,transparent);border-radius:20px;padding:12px}
+.one i{width:56px;height:56px;border-radius:18px;background:var(--green);display:grid;place-items:center;flex:none}
+.one i svg{width:30px;height:30px}
+.one p{font-weight:600}
+@media(max-width:720px){.row{grid-template-columns:minmax(0,1fr)}}
+/* features */
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.viz{height:150px;border-radius:20px;display:grid;place-items:center;overflow:hidden;position:relative}
+.feat p{color:var(--soft);font-size:16px}
+@media(max-width:980px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.feats{grid-template-columns:minmax(0,1fr)}}
+/* little drawings inside feature cards */
+.mini{display:flex;gap:8px;align-items:center}
+.mb{border-radius:14px;display:grid;place-items:center;color:#fff}
+.mb svg{width:28px;height:28px}
+.av{border-radius:16px;overflow:hidden;flex:none;display:block}
+.av svg{display:block;width:100%;height:100%}
+/* phone mock-ups: 1em = one tenth of the phone's screen width */
+.phone{--w:260px;width:var(--w);font-size:calc(var(--w)/27);background:#0d0d0c;border-radius:4.2em;padding:.9em;box-shadow:0 24px 50px rgba(0,0,0,.28),inset 0 0 0 .25em #2a2a28;flex:none}
+.scr{position:relative;border-radius:3.4em;overflow:hidden;aspect-ratio:9/19;display:flex;flex-direction:column;background:#F4F1EA;color:#1B1B18;font-family:Roboto,Mukta,system-ui,sans-serif;line-height:1.2}
+.scr.dark{background:#121210;color:#F2EFE8}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:1.1em 2em .4em;font-size:1em;font-weight:600}
+.sb span{display:flex;gap:.4em;align-items:center}.sb svg{width:1.2em;height:1.2em}
+.hd{display:flex;align-items:center;gap:.6em;padding:.4em 1.4em .6em}
+.hd .sunic{width:2.4em;height:2.4em}
+.hd b{font-size:3.2em;font-weight:800;letter-spacing:-.02em}
+.bat{margin-left:auto;width:4.4em;height:2.2em;border:.3em solid currentColor;border-radius:.6em;padding:.2em;position:relative}
+.bat::after{content:"";position:absolute;right:-.75em;top:.45em;width:.4em;height:.8em;background:currentColor;border-radius:0 .2em .2em 0}
+.bat i{display:block;height:100%;background:#1f9d55;border-radius:.25em}
+.list{flex:1;display:flex;flex-direction:column;gap:.8em;padding:.2em 1.2em;overflow:hidden}
+.c{background:#fff;border-radius:2em;padding:.7em;display:flex;gap:.7em;align-items:center;position:relative}
+.dark .c{background:#24231F}
+.ph{position:relative;border-radius:1.6em;overflow:hidden;flex:none;display:block}
+.ph svg{display:block;width:100%;height:100%}
+.ph .nm{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:1.05em;font-weight:700;padding:.9em .4em .35em;text-align:center}
+.k{border-radius:1.6em;display:grid;place-items:center;color:#fff;position:relative}
+.k svg{width:2.8em;height:2.8em}
+.k .wa{position:absolute;top:.4em;right:.4em;width:1.4em;height:1.4em;border-radius:.4em;background:#25D366;display:grid;place-items:center}
+.k .wa svg{width:1em;height:1em}
+.lk{display:flex;align-items:center;justify-content:center;gap:.4em;color:#fff;font-weight:700;border-radius:1.4em}
+.lk svg{width:1.8em;height:1.8em}
+
+.bar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7em;padding:.6em 1.2em 1.6em}
+.tile{display:flex;flex-direction:column;align-items:center;gap:.3em;font-size:1em;font-weight:600}
+.tile i{width:100%;aspect-ratio:1/1.05;border-radius:1.6em;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:800;font-size:1.1em}
+.tile i svg{width:2.6em;height:2.6em}
+.tile i.sos{flex-direction:column;gap:0}.tile i.sos svg{width:2.2em;height:2.2em}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8em;padding:.4em 1.2em;flex:1}
+.grid3 .tile i{aspect-ratio:1/.95}
+.homeb{margin:.6em 1.2em 1.6em;height:4.4em;border-radius:1.8em;background:#2B2A26;display:grid;place-items:center}
+.homeb svg{width:2.6em;height:2.6em}
+.daily{margin:.2em 1.2em .6em;height:8em;border-radius:2em;overflow:hidden}
+.daily svg{width:100%;height:100%;display:block}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.84)}
+.spot{position:absolute;border:.3em solid #fff;border-radius:2.2em;box-shadow:0 0 0 40em rgba(0,0,0,.84)}
+.tcard{position:absolute;left:1.2em;right:1.2em;background:#24231F;color:#F2EFE8;border-radius:2.2em;padding:1.4em;display:flex;flex-direction:column;gap:.8em}
+.tcard b{font-size:1.7em;display:flex;align-items:center;gap:.5em;line-height:1.1}
+.tcard b i{width:1.9em;height:1.9em;border-radius:50%;background:#B3261E;display:grid;place-items:center;flex:none}
+.tcard b i svg{width:1.1em;height:1.1em}
+.tcard p{font-size:1.25em;line-height:1.35}
+.tnav{display:flex;align-items:center;gap:.8em;font-size:1.1em;color:#B9B4A8}
+.tnav span:last-child{margin-left:auto;background:#1E5AA8;color:#fff;font-weight:700;border-radius:1.4em;padding:.7em 1.6em;font-size:1.2em}
+/* medicine */
+.med{background:#ffffff}
+.medgrid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:36px;align-items:start}
+.medphone{margin:0;display:flex;flex-direction:column;align-items:center;gap:18px}
+.pwrap{position:relative}
+.medphone .phone{--w:clamp(250px,24vw,300px)}
+.badge{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:var(--mari);color:#231703;font:800 17px "Baloo 2",sans-serif;font-style:normal;display:grid;place-items:center;box-shadow:0 0 0 4px var(--bg),0 4px 10px rgba(0,0,0,.25)}
+.med .badge{box-shadow:0 0 0 4px #ffffff,0 4px 10px rgba(0,0,0,.25)}
+.legend{margin:0;padding:0;list-style:none;counter-reset:l;display:flex;flex-direction:column;gap:8px;max-width:320px;font-size:15px}
+.legend li{counter-increment:l;display:flex;gap:10px;align-items:flex-start}
+.legend li::before{content:counter(l);flex:none;width:24px;height:24px;border-radius:50%;background:var(--mari);color:#231703;font:800 13px "Baloo 2",sans-serif;display:grid;place-items:center;margin-top:1px}
+.medtext{display:flex;flex-direction:column;gap:18px}
+h3.sub{font-size:24px}
+.msteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.msteps li{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.msteps .viz{height:110px;border-radius:16px}
+.msteps b{font-size:17px;line-height:1.3}
+.msteps p{font-size:15px;color:var(--soft)}
+.mlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.mlist li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
+.mlist .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center}
+.mlist .ic svg{width:28px;height:28px}
+.mlist b{display:block;font-size:17px;line-height:1.3}
+.mlist p{font-size:15px;color:var(--soft)}
+.pills{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;position:relative}
+.pills li{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.pills .top{display:flex;align-items:center;gap:10px}
+.pills .top svg{width:34px;height:34px;flex:none}
+.pills time{font:800 30px "Baloo 2",sans-serif;line-height:1;white-space:nowrap}
+.pills time small{font:600 14px Mukta,sans-serif;color:var(--soft);margin-left:4px}
+.pills .tab{height:64px;border-radius:14px;background:light-dark(#f1ede3,#2a2925);display:flex;align-items:center;justify-content:center;gap:10px}
+.pills b{font-size:17px;line-height:1.3}
+.pills p{font-size:15px;color:var(--soft)}
+.voice{display:flex;align-items:center;gap:8px;background:color-mix(in srgb,var(--blue) 12%,transparent);border-radius:14px;padding:6px 10px;font-size:14px;font-weight:600}
+.voice svg{width:18px;height:18px;flex:none}
+.voice .wave{display:flex;gap:2px;align-items:center}
+.voice .wave i{width:3px;border-radius:2px;background:var(--blue)}
+@media(max-width:1060px){.mlist{grid-template-columns:minmax(0,1fr)}.pills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.medgrid{grid-template-columns:minmax(0,1fr)}.msteps{grid-template-columns:minmax(0,1fr)}.msteps li{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center}.msteps .viz{grid-row:span 2;height:96px}}
+@media(max-width:520px){.pills{grid-template-columns:minmax(0,1fr)}.msteps li{grid-template-columns:96px minmax(0,1fr)}}
+/* screens rail */
+.railbox{position:relative;margin-top:32px}
+.rail{display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 28px;scrollbar-width:thin}
+.rail figure{margin:0;scroll-snap-align:center;flex:none;display:flex;flex-direction:column;align-items:center;gap:14px;width:250px}
+.rail .phone{--w:240px}
+.rail figcaption{font-weight:600;text-align:center;font-size:16px}
+.railnav{display:flex;gap:10px;justify-content:flex-end;margin-top:-6px}
+.railnav button,.x{width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.railnav svg,.x svg{width:24px;height:24px}
+.note{font-size:14px;color:var(--soft);margin-top:8px}
+/* try it */
+.try{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(24px,5vw,72px);align-items:center}
+.ctrl{display:flex;flex-direction:column;gap:22px;margin-top:24px}
+.ctrl>div>b{display:block;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{min-height:48px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Mukta,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.try .phone{--w:clamp(240px,24vw,300px)}
+@media(max-width:760px){.try{grid-template-columns:minmax(0,1fr)}.try .phone{margin:0 auto}}
+/* day */
+.day{background:var(--band);color:var(--bandInk)}
+.day .lede{color:inherit;opacity:.85}
+.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px;margin-top:32px;list-style:none;padding:0}
+.times li{display:grid;grid-template-columns:7.2em 64px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:2px solid color-mix(in srgb,currentColor 18%,transparent)}
+.times time{font:800 28px "Baloo 2",sans-serif;white-space:nowrap;line-height:1}
+.times time small{display:block;font:600 14px Mukta,sans-serif;opacity:.75}
+.times .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;color:#fff}
+.times .ic svg{width:34px;height:34px}
+.times p{font-size:16px;opacity:.9}
+@media(max-width:860px){.times{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.times li{grid-template-columns:5.6em 52px minmax(0,1fr);gap:12px}.times time{font-size:23px}.times .ic{width:52px;height:52px}}
+/* setup */
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px;list-style:none;padding:0;position:relative}
+.route::before{content:"";position:absolute;left:12%;right:12%;top:46px;border-top:4px dashed var(--line)}
+.route li{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.route .st{width:92px;height:92px;border-radius:30px;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 8px var(--bg)}
+.route .st svg{width:46px;height:46px}
+.route p{color:var(--soft);font-size:16px;max-width:26ch}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr)}.route::before{left:46px;right:auto;top:20px;bottom:20px;border-top:0;border-left:4px dashed var(--line)}.route li{flex-direction:row;text-align:left;align-items:center;gap:18px}.route li>div{display:flex;flex-direction:column;gap:4px}}
+/* faq + cta */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}
+details{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 20px}
+summary{cursor:pointer;font:700 19px Mukta,sans-serif;min-height:32px}
+details p{margin-top:8px;color:var(--soft)}
+@media(max-width:760px){.faq{grid-template-columns:minmax(0,1fr)}}
+.end{background:var(--hero);color:#fff}
+.end .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.end .lede{color:#dce7f7}
+.end svg.elders2{width:100%;max-width:320px;justify-self:center}
+@media(max-width:760px){.end .wrap{grid-template-columns:minmax(0,1fr)}.end svg.elders2{max-width:220px}}
+footer{padding:24px max(5vw,16px);font-size:15px;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+/* enquiry: the Google Form, embedded */
+#enquiry{background:#ffffff}
+.enqgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.enqcopy{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.enqsteps{margin:0;padding:0;list-style:none;counter-reset:q;display:flex;flex-direction:column;gap:10px;font-size:17px}
+.enqsteps li{counter-increment:q;display:flex;gap:12px;align-items:flex-start}
+.enqsteps li::before{content:counter(q);flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;font:800 15px "Baloo 2",sans-serif;display:grid;place-items:center}
+.enqform{border-radius:28px;overflow:hidden;border:1px solid var(--line);background:#f0ebf8;box-shadow:0 18px 40px rgba(20,40,80,.10)}
+.enqform{position:relative}
+.enqform::before{content:attr(data-wait);position:absolute;inset:0 0 auto;padding:48px 24px;text-align:center;font-weight:600;color:var(--soft)}
+.enqform iframe{position:relative;display:block;width:100%;height:900px;border:0}
+@media(max-width:860px){.enqgrid{grid-template-columns:minmax(0,1fr)}.enqform iframe{height:1000px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top"><i><svg viewBox="0 0 24 24"><path fill="#1E5AA8" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></i><span class="en">Saral Phone</span><span class="hi">सरल फ़ोन</span></a>
+    <div class="links">
+      <a href="#features"><span class="en">Features</span><span class="hi">सुविधाएँ</span></a>
+      <a href="#medicine"><span class="en">Medicine</span><span class="hi">दवाई</span></a>
+      <a href="#screens"><span class="en">Screens</span><span class="hi">स्क्रीन</span></a>
+      <a href="#day"><span class="en">A day</span><span class="hi">दिनचर्या</span></a>
+      <a href="#setup"><span class="en">Setup</span><span class="hi">सेटअप</span></a>
+      <a href="#faq"><span class="en">Questions</span><span class="hi">सवाल</span></a>
+    </div>
+    <div class="lang" role="group" aria-label="Language / भाषा">
+      <button type="button" data-lang="en" aria-pressed="true" aria-label="English"><span class="long">English</span><span class="short">EN</span></button>
+      <button type="button" data-lang="hi" aria-pressed="false" aria-label="हिंदी"><span class="long">हिंदी</span><span class="short">हि</span></button>
+    </div>
+    <button class="btn go" type="button" data-enquire><svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z"/></svg><span class="lbl"><span class="en">Enquire</span><span class="hi">पूछताछ</span></span></button>
+  </div>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1><span class="en">A phone your parents can use on their own.</span><span class="hi">ऐसा फ़ोन, जिसे <span style="white-space:nowrap">माँ-पापा</span> ख़ुद चला सकें।</span></h1>
+      <p class="lede"><span class="en">Saral Phone turns any Android phone into big family photos and big buttons. One tap to call, a video call without searching, medicine reminders that speak up, and an SOS button for bad days.</span><span class="hi">सरल फ़ोन किसी भी Android फ़ोन को बड़ी पारिवारिक फ़ोटो और बड़े बटन वाला बना देता है। एक टच में कॉल, बिना खोजे वीडियो कॉल, बोलकर याद दिलाने वाले दवाई रिमाइंडर, और मुश्किल समय के लिए SOS बटन।</span></p>
+      <div class="cta">
+        <button class="btn go" type="button" data-enquire><span class="en">Enquire now</span><span class="hi">अभी पूछताछ करें</span></button>
+        <a class="btn ghost" href="#screens"><span class="en">See the screens</span><span class="hi">स्क्रीन देखें</span></a>
+      </div>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="en">Any Android 8+ phone</span><span class="hi">कोई भी Android 8+ फ़ोन</span></li>
+        <li><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="en">No new phone to buy</span><span class="hi">नया फ़ोन ख़रीदना नहीं</span></li>
+        <li><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="en">Calls work without internet</span><span class="hi">कॉल बिना इंटरनेट के</span></li>
+      </ul>
+    </div>
+    <div class="scene" aria-hidden="true">
+      <div class="sun"></div>
+      <svg class="elders" viewBox="0 0 260 270" data-art></svg>
+      <div class="phone" data-screen="hero"></div>
+      <div class="toast t1"><span class="dot" style="background:#C2552D"><svg viewBox="0 0 24 24"><path fill="#fff" d="M6 3h12v2H6zm11 3H7c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-1 9h-2.5v2.5h-3V15H8v-3h2.5V9.5h3V12H16v3z"/></svg></span><span>9:00 <span class="en">BP tablet</span><span class="hi">BP की गोली</span><small><span class="en">1 after breakfast</span><span class="hi">नाश्ते के बाद 1</span></small></span></div>
+      <div class="toast t2"><span class="dot" style="background:#0F7A3E"><svg viewBox="0 0 24 24"><path fill="#fff" d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></span><span><span class="en">Aarav</span><span class="hi">आरव</span><small><span class="en">Video call, one tap</span><span class="hi">वीडियो कॉल, एक टच</span></small></span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="why">
+  <div class="wrap">
+    <h2><span class="en">Six taps become one</span><span class="hi">छह टच की जगह एक</span></h2>
+    <p class="lede"><span class="en">On a normal phone, simple things hide behind menus. On Saral Phone each one is a big button with a familiar face on it.</span><span class="hi">आम फ़ोन में छोटे काम भी मेन्यू के पीछे छिपे रहते हैं। सरल फ़ोन में हर काम एक बड़ा बटन है, अपनों की फ़ोटो के साथ।</span></p>
+    <div class="cmp" data-compare></div>
+  </div>
+</section>
+
+<section class="band" id="features" style="padding-top:0">
+  <div class="wrap">
+    <h2><span class="en">Everything on one calm screen</span><span class="hi">सब कुछ एक सरल स्क्रीन पर</span></h2>
+    <p class="lede"><span class="en">Made for eyes that need bigger things and hands that tap twice.</span><span class="hi">उन आँखों के लिए जिन्हें बड़ा चाहिए, और उन हाथों के लिए जो दो बार दबा देते हैं।</span></p>
+    <div class="feats" data-feats></div>
+  </div>
+</section>
+
+<section class="band med" id="medicine">
+  <div class="wrap">
+    <h2><span class="en">The right tablet, on time, every day</span><span class="hi">हर दिन, सही समय पर, सही गोली</span></h2>
+    <p class="lede"><span class="en">A normal alarm only rings. A Saral Phone reminder shows the tablet strip and plays a message you recorded, until they tap the green tick.</span><span class="hi">आम अलार्म सिर्फ़ बजता है। सरल फ़ोन का रिमाइंडर गोली के पत्ते की फ़ोटो दिखाता है और आपका रिकॉर्ड किया संदेश सुनाता है, जब तक वे हरा टिक न दबा दें।</span></p>
+    <div class="medgrid">
+      <figure class="medphone">
+        <div class="pwrap">
+          <div class="phone" data-screen="med"></div>
+          <i class="badge" style="left:8%;top:11%">1</i><i class="badge" style="left:6%;top:40%">2</i><i class="badge" style="left:88%;top:22%">3</i>
+          <i class="badge" style="left:8%;top:80%">4</i><i class="badge" style="left:88%;top:80%">5</i>
+        </div>
+        <ol class="legend">
+          <li><span class="en">The time, with a sun by day or a moon at night</span><span class="hi">समय, दिन में सूरज, रात में चाँद</span></li>
+          <li><span class="en">Photo of the actual tablet strip</span><span class="hi">असली गोली के पत्ते की फ़ोटो</span></li>
+          <li><span class="en">Your recorded message is playing</span><span class="hi">आपका रिकॉर्ड किया संदेश बज रहा है</span></li>
+          <li><span class="en">Later: rings again in 10 minutes</span><span class="hi">बाद में: 10 मिनट बाद फिर बजेगा</span></li>
+          <li><span class="en">Taken: stops the reminder</span><span class="hi">ले ली: रिमाइंडर बंद</span></li>
+        </ol>
+      </figure>
+      <div class="medtext">
+        <h3 class="sub"><span class="en">The family sets it up in three steps</span><span class="hi">परिवार तीन कदम में सेट करता है</span></h3>
+        <ol class="msteps" data-msteps></ol>
+        <h3 class="sub"><span class="en">When it is time</span><span class="hi">जब समय होता है</span></h3>
+        <ul class="mlist" data-mlist></ul>
+      </div>
+    </div>
+    <h3 class="sub" style="margin-top:44px"><span class="en">One day of medicines</span><span class="hi">एक दिन की दवाइयाँ</span></h3>
+    <ol class="pills" data-pills></ol>
+    <p class="note"><span class="en">Tablets, times and the voice message are sample data.</span><span class="hi">गोलियाँ, समय और आवाज़ वाला संदेश उदाहरण के लिए हैं।</span></p>
+  </div>
+</section>
+
+<section class="band" id="screens">
+  <div class="wrap">
+    <h2><span class="en">See it on the phone</span><span class="hi">फ़ोन पर ऐसा दिखता है</span></h2>
+    <p class="note"><span class="en">Names and photos on these screens are sample data.</span><span class="hi">इन स्क्रीन पर नाम और फ़ोटो उदाहरण के लिए हैं।</span></p>
+    <div class="railbox">
+      <div class="rail" data-rail tabindex="0" aria-label="App screens"></div>
+      <div class="railnav">
+        <button type="button" data-step="-1" aria-label="Previous screen"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+        <button type="button" data-step="1" aria-label="Next screen"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="try" style="padding-top:0">
+  <div class="wrap try">
+    <div>
+      <h2><span class="en">Shape it around them</span><span class="hi">उनके हिसाब से बनाएँ</span></h2>
+      <p class="lede"><span class="en">The family picks a layout and a size in setup. Try it here: the phone changes as you tap.</span><span class="hi">परिवार सेटअप में लेआउट और साइज़ चुनता है। यहाँ आज़माएँ: दबाते ही फ़ोन बदल जाएगा।</span></p>
+      <div class="ctrl">
+        <div><b><span class="en">Layout</span><span class="hi">लेआउट</span></b>
+          <div class="chips" data-group="layout">
+            <button type="button" data-v="classic" aria-pressed="true"><span class="en">Classic</span><span class="hi">क्लासिक</span></button>
+            <button type="button" data-v="faces" aria-pressed="false"><span class="en">Tap the face</span><span class="hi">फ़ोटो दबाएँ</span></button>
+            <button type="button" data-v="cards" aria-pressed="false"><span class="en">Labelled cards</span><span class="hi">लेबल वाले कार्ड</span></button>
+            <button type="button" data-v="one" aria-pressed="false"><span class="en">One per screen</span><span class="hi">एक स्क्रीन, एक व्यक्ति</span></button>
+          </div></div>
+        <div><b><span class="en">Size</span><span class="hi">साइज़</span></b>
+          <div class="chips" data-group="size">
+            <button type="button" data-v="1" aria-pressed="true"><span class="en">Normal</span><span class="hi">सामान्य</span></button>
+            <button type="button" data-v="1.2" aria-pressed="false"><span class="en">Large</span><span class="hi">बड़ा</span></button>
+            <button type="button" data-v="1.4" aria-pressed="false"><span class="en">Extra large</span><span class="hi">बहुत बड़ा</span></button>
+          </div></div>
+        <div><b><span class="en">Theme</span><span class="hi">थीम</span></b>
+          <div class="chips" data-group="theme">
+            <button type="button" data-v="light" aria-pressed="true"><span class="en">Light</span><span class="hi">हल्की</span></button>
+            <button type="button" data-v="dark" aria-pressed="false"><span class="en">Dark</span><span class="hi">गहरी</span></button>
+          </div></div>
+      </div>
+    </div>
+    <div class="phone" data-screen="try" aria-label="Preview of the home screen"></div>
+  </div>
+</section>
+
+<section class="band day" id="day">
+  <div class="wrap">
+    <h2><span class="en">A day with Saral Phone</span><span class="hi">सरल फ़ोन के साथ एक दिन</span></h2>
+    <p class="lede"><span class="en">From morning prayers to the evening TV show, every moment is one tap away.</span><span class="hi">सुबह की आरती से शाम के सीरियल तक, हर काम बस एक टच दूर।</span></p>
+    <ol class="times" data-day></ol>
+  </div>
+</section>
+
+<section class="band" id="setup">
+  <div class="wrap">
+    <h2><span class="en">The family sets it up in a few minutes</span><span class="hi">परिवार कुछ ही मिनटों में सेट कर देता है</span></h2>
+    <p class="lede"><span class="en">You do the setup once. Your parents just use it.</span><span class="hi">सेटअप आप एक बार करते हैं। माँ-पापा बस इस्तेमाल करते हैं।</span></p>
+    <ol class="route" data-route></ol>
+  </div>
+</section>
+
+<section class="band" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <h2><span class="en">Questions families ask</span><span class="hi">परिवार अक्सर पूछते हैं</span></h2>
+    <div class="faq">
+      <details open><summary><span class="en">Does it need internet?</span><span class="hi">क्या इंटरनेट ज़रूरी है?</span></summary><p><span class="en">Phone calls work without it. WhatsApp video calls, sending location and TV need internet.</span><span class="hi">फ़ोन कॉल बिना इंटरनेट चलते हैं। WhatsApp वीडियो कॉल, लोकेशन भेजने और टीवी के लिए इंटरनेट चाहिए।</span></p></details>
+      <details open><summary><span class="en">Which phones does it work on?</span><span class="hi">किन फ़ोन पर चलता है?</span></summary><p><span class="en">Any Android phone with Android 8.0 or newer. Your parents keep their own phone and number.</span><span class="hi">Android 8.0 या नए वाले किसी भी फ़ोन पर। फ़ोन और नंबर वही रहते हैं।</span></p></details>
+      <details><summary><span class="en">Can they change something by mistake?</span><span class="hi">क्या गलती से कुछ बदल सकता है?</span></summary><p><span class="en">No. Setup opens only with a PIN that the family keeps. Medicine reminders have their own button for quick changes.</span><span class="hi">नहीं। सेटअप सिर्फ़ PIN से खुलता है, जो परिवार के पास रहता है। दवाई रिमाइंडर का अलग बटन है, ताकि उन्हें जल्दी बदला जा सके।</span></p></details>
+      <details><summary><span class="en">Can we go back to the old home screen?</span><span class="hi">क्या पुरानी होम स्क्रीन वापस मिल सकती है?</span></summary><p><span class="en">Yes. Pick another home app in the phone's settings and everything is as it was. Nothing on the phone is deleted.</span><span class="hi">हाँ। फ़ोन की सेटिंग्स में दूसरा होम ऐप चुनें, सब पहले जैसा हो जाएगा। फ़ोन से कुछ नहीं मिटता।</span></p></details>
+      <details><summary><span class="en">Do they need WhatsApp?</span><span class="hi">क्या WhatsApp ज़रूरी है?</span></summary><p><span class="en">Only for the green video call button. Normal calls, SOS and reminders work without it.</span><span class="hi">सिर्फ़ हरे वीडियो कॉल बटन के लिए। आम कॉल, SOS और रिमाइंडर उसके बिना भी चलते हैं।</span></p></details>
+      <details><summary><span class="en">Do medicine reminders ring on a locked phone?</span><span class="hi">क्या लॉक फ़ोन पर भी दवाई की याद आती है?</span></summary><p><span class="en">Yes. The screen turns on, the tablet's photo fills it, and your recorded message plays until they tap the green tick. The clock button reminds them again in 10 minutes.</span><span class="hi">हाँ। स्क्रीन ख़ुद चालू होती है, गोली की फ़ोटो पूरी स्क्रीन पर आती है, और हरा टिक दबाने तक आपका संदेश बजता रहता है। घड़ी वाला बटन 10 मिनट बाद फिर याद दिलाता है।</span></p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap">
+    <div>
+      <h2><span class="en">Bring Saral Phone home</span><span class="hi">सरल फ़ोन घर लाएँ</span></h2>
+      <p class="lede"><span class="en">Tell us a little about your family and we will get back to you.</span><span class="hi">अपने परिवार के बारे में थोड़ा बताइए, हम आपसे संपर्क करेंगे।</span></p>
+      <div class="cta"><button class="btn go" type="button" data-enquire><span class="en">Send an enquiry</span><span class="hi">पूछताछ भेजें</span></button></div>
+    </div>
+    <svg class="elders2" viewBox="0 0 260 270" data-art aria-hidden="true"></svg>
+  </div>
+</section>
+
+<!-- The real Google Form ("Saral Phone · Enquiry"): answers go straight to its Responses.
+     To swap forms, change both addresses below (the embed ends in ?embedded=true). -->
+<section class="band" id="enquiry">
+  <div class="wrap enqgrid">
+    <div class="enqcopy">
+      <h2><span class="en">Send us an enquiry</span><span class="hi">हमें पूछताछ भेजें</span></h2>
+      <p class="lede"><span class="en">Fill in your name, mobile number and question. We will call you back.</span><span class="hi">अपना नाम, मोबाइल नंबर और सवाल भरें। हम आपको वापस कॉल करेंगे।</span></p>
+      <ol class="enqsteps">
+        <li><span class="en">Full name</span><span class="hi">पूरा नाम</span></li>
+        <li><span class="en">Mobile number, digits only</span><span class="hi">मोबाइल नंबर, सिर्फ़ अंक</span></li>
+        <li><span class="en">Your enquiry: who it is for, your city, and your question</span><span class="hi">आपकी पूछताछ: किसके लिए, आपका शहर, और आपका सवाल</span></li>
+      </ol>
+      <a class="btn go" href="https://docs.google.com/forms/d/e/1FAIpQLSei-6RrGQjWcPj34w8i8IMvAJT_qUogPz56Wk2TMVgTE_Fmyg/viewform" target="_blank" rel="noopener"><span class="en">Open the form in a new tab</span><span class="hi">फ़ॉर्म नए टैब में खोलें</span></a>
+      <p class="note"><span class="en">Form not showing below? Use the button above.</span><span class="hi">नीचे फ़ॉर्म नहीं दिख रहा? ऊपर वाला बटन दबाएँ।</span></p>
+    </div>
+    <div class="enqform" data-wait="Loading the form… / फ़ॉर्म खुल रहा है…">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSei-6RrGQjWcPj34w8i8IMvAJT_qUogPz56Wk2TMVgTE_Fmyg/viewform?embedded=true" title="Saral Phone enquiry form" loading="lazy">Loading…</iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="en">Saral Phone · a simple phone for elders</span><span class="hi">सरल फ़ोन · बुज़ुर्गों के लिए आसान फ़ोन</span></span>
+    <span>© 2026 Saral Phone</span>
+  </div>
+</footer>
+
+
+<script>
+{
+
+const t = o => `<span class="en">${o.en}</span><span class="hi">${o.hi}</span>`;
+const P = {
+  phone:"M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z",
+  video:"M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z",
+  warn:"M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z",
+  msg:"M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM9 11H7V9h2v2zm4 0h-2V9h2v2zm4 0h-2V9h2v2z",
+  torch:"M6 2h12v5l-3 4v11H9V11L6 7V2zm2 2v2h8V4H8zm4 9a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z",
+  tv:"M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z",
+  radio:"M3.24 6.15C2.51 6.43 2 7.17 2 8v12c0 1.1.89 2 2 2h16c1.11 0 2-.9 2-2V8c0-1.11-.89-2-2-2H8.3l8.26-3.34L15.88 1 3.24 6.15zM7 20c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3zm13-8h-2v-2h-2v2H4V8h16v4z",
+  med:"M6 3h12v2H6zm11 3H7c-1.1 0-2 .9-2 2v11c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-1 9h-2.5v2.5h-3V15H8v-3h2.5V9.5h3V12H16v3z",
+  cam:"M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z",
+  pin:"M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z",
+  lock:"M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z",
+  alarm:"M22 5.72 17.4 1.86l-1.29 1.53 4.6 3.86L22 5.72zM7.88 3.39 6.6 1.86 2 5.71l1.29 1.53 4.59-3.85zM12.5 8H11v6l4.75 2.85.75-1.23-4-2.37V8zM12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 16c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z",
+  moon:"M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z",
+  repeat:"M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z",
+  power:"M13 3h-2v10h2V3zm4.83 2.17-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z",
+  edit:"M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z",
+  home:"M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z",
+  check:"M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z",
+  fire:"M13.5.67s.74 2.65.74 4.8c0 2.06-1.35 3.73-3.41 3.73-2.07 0-3.63-1.67-3.63-3.73l.03-.36C5.21 7.51 4 10.62 4 14c0 4.42 3.58 8 8 8s8-3.58 8-8C20 8.61 17.41 3.8 13.5.67zM11.71 19c-1.78 0-3.22-1.4-3.22-3.14 0-1.62 1.05-2.76 2.81-3.12 1.77-.36 3.6-1.21 4.62-2.58.39 1.29.59 2.65.59 4.04 0 2.65-2.15 4.8-4.8 4.8z",
+  play:"M8 5v14l11-7z",
+  mic:"M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z",
+  vol:"M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z",
+  close:"M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z",
+  people:"M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z",
+  down:"M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z",
+  sizes:"M9 4v3h5v12h3V7h5V4H9zm-6 8h3v7h3v-7h3V9H3v3z",
+  wifi:"M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8 3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4 2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z",
+  sig:"M2 22h20V2z",
+  sun:"M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v3h-2zm0 19h2v3h-2zM3.5 4.9l1.4-1.4 2.1 2.1-1.4 1.4zm13.5 13.5 1.4-1.4 2.1 2.1-1.4 1.4zM1 11h3v2H1zm19 0h3v2h-3zM3.5 19.1l2.1-2.1 1.4 1.4-2.1 2.1zM17 5.6l2.1-2.1 1.4 1.4-2.1 2.1z",
+};
+const ic = (n, c = "currentColor") => `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="${c}" d="${P[n]}"/></svg>`;
+
+/* Dadi and dada, the same drawing as the app's sign-in page. */
+const face = (x, y, skin, extra) => `<circle cx="${x}" cy="${y}" r="30" fill="${skin}"/>${extra}
+  <circle cx="${x-10}" cy="${y-2}" r="3" fill="#2C2C2A"/><circle cx="${x+10}" cy="${y-2}" r="3" fill="#2C2C2A"/>
+  <circle cx="${x-10}" cy="${y-2}" r="8" fill="none" stroke="#2C2C2A" stroke-width="2"/><circle cx="${x+10}" cy="${y-2}" r="8" fill="none" stroke="#2C2C2A" stroke-width="2"/>
+  <path d="M${x-2} ${y-2}h4" stroke="#2C2C2A" stroke-width="2"/>
+  <path d="M${x-11} ${y+11}Q${x} ${y+21} ${x+11} ${y+11}" fill="none" stroke="#791F1F" stroke-width="3" stroke-linecap="round"/>`;
+const ART = `<path d="M45 270Q45 190 92 186Q139 190 139 270Z" fill="#C2552D"/>
+  <path d="M60 270Q66 205 92 200" fill="none" stroke="#E8A33D" stroke-width="6" stroke-linecap="round"/>
+  <path d="M121 270Q121 186 170 182Q219 186 219 270Z" fill="#2E7D86"/>
+  <circle cx="92" cy="110" r="14" fill="#D3D1C7"/>
+  ${face(92,140,"#E0A87A",`<path d="M62 136Q62 106 92 106Q122 106 122 136Q112 118 92 118Q72 118 62 136Z" fill="#D3D1C7"/><circle cx="92" cy="127" r="3" fill="#D93025"/>`)}
+  ${face(170,135,"#C68A5E",`<path d="M140 132Q141 112 152 108L152 122Q146 124 140 132ZM200 132Q199 112 188 108L188 122Q194 124 200 132Z" fill="#F1EFE8"/><path d="M158 143Q170 138 182 143Q176 149 170 146Q164 149 158 143Z" fill="#F1EFE8"/>`)}
+  <rect x="113" y="196" width="34" height="56" rx="8" fill="#1B1B18"/><rect x="117" y="201" width="26" height="40" rx="4" fill="#1E5AA8"/>
+  <path transform="translate(122 213) scale(.68)" fill="#fff" d="${P.phone}"/>
+  <circle cx="102" cy="236" r="9" fill="#E0A87A"/><circle cx="158" cy="236" r="9" fill="#C68A5E"/>
+  <path d="M130 52c-6-8-20-4-14 6l14 13 14-13c6-10-8-14-14-6Z" fill="#D93025"/>`;
+document.querySelectorAll("[data-art]").forEach(s => s.innerHTML = ART);
+
+/* Sample family: drawn portraits, no real people. */
+const AV = {
+  m:   (c) => `<path d="M30 40Q30 17 50 17Q70 17 70 40Q66 27 50 26Q34 27 30 40Z" fill="${c.hair}"/>`,
+  f:   (c) => `<path d="M50 34Q34 36 31 46Q30 60 50 62Q70 60 69 46Q66 36 50 34Z" fill="${c.skin}"/><path d="M29 48Q27 17 50 16Q73 17 71 48Q66 30 50 29Q34 30 29 48Z" fill="${c.hair}"/><circle cx="50" cy="34" r="2.2" fill="#D93025"/>`,
+  boy: (c) => `<path d="M31 38Q30 19 50 19Q70 19 69 38L64 30 58 33 52 28 46 33 40 29 36 34Z" fill="${c.hair}"/>`,
+  doc: (c) => `<path d="M31 38Q31 20 50 20Q69 20 69 38Q64 28 50 28Q36 28 31 38Z" fill="${c.hair}"/><circle cx="43" cy="43" r="6" fill="none" stroke="#2C2C2A" stroke-width="1.8"/><circle cx="57" cy="43" r="6" fill="none" stroke="#2C2C2A" stroke-width="1.8"/><path d="M38 78Q40 92 50 92Q60 92 62 78" fill="none" stroke="#2E7D86" stroke-width="3"/>`,
+};
+const avatar = c => `<svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${c.bg}"/>
+  ${c.kind==="f"?`<path d="M26 50Q24 80 30 96H70Q76 80 74 50Z" fill="${c.hair}"/>`:""}
+  <path d="M8 104Q10 72 50 70Q90 72 92 104Z" fill="${c.shirt}"/><rect x="43" y="56" width="14" height="16" rx="6" fill="${c.skin}"/>
+  <circle cx="50" cy="42" r="21" fill="${c.skin}"/>${AV[c.kind](c)}
+  <circle cx="43" cy="43" r="2.4" fill="#2C2C2A"/><circle cx="57" cy="43" r="2.4" fill="#2C2C2A"/>
+  <path d="M43 51Q50 57 57 51" fill="none" stroke="#7a2b1f" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const PEOPLE = [
+  {name:{en:"Rahul",hi:"राहुल"}, rel:{en:"Son",hi:"बेटा"}, video:true, av:{kind:"m",skin:"#C68A5E",hair:"#2a1d16",shirt:"#2E7D86",bg:"#cfe0f3"}},
+  {name:{en:"Anjali",hi:"अंजलि"}, rel:{en:"Daughter",hi:"बेटी"}, video:true, av:{kind:"f",skin:"#E0A87A",hair:"#3a2418",shirt:"#C2552D",bg:"#f7dcc2"}},
+  {name:{en:"Aarav",hi:"आरव"}, rel:{en:"Grandson",hi:"पोता"}, video:true, av:{kind:"boy",skin:"#D9A06F",hair:"#1f1510",shirt:"#E8A33D",bg:"#d7eed8"}},
+  {name:{en:"Dr. Mehta",hi:"डॉ. मेहता"}, rel:{en:"Doctor",hi:"डॉक्टर"}, video:false, av:{kind:"doc",skin:"#B97E55",hair:"#7d7a74",shirt:"#ffffff",bg:"#e4e0f3"}},
+];
+
+/* ------------------------------------------------------------ phone screens */
+const status = `<div class="sb"><b>9:41</b><span>${ic("sig")}${ic("wifi")}82%</span></div>`;
+const header = `<div class="hd"><span class="sunic">${ic("sun","#E8A33D")}</span><b>9:41</b><span class="bat"><i style="width:82%"></i></span></div>`;
+const photo = (p, size, name) => `<span class="ph" style="width:${size}em;height:${size}em">${avatar(p.av)}${name?`<span class="nm">${t(p.name)}</span>`:""}</span>`;
+const waBadge = `<span class="wa">${ic("phone","#fff")}</span>`;
+const callBtn = (h, label, s) => label
+  ? `<span class="lk" style="background:#1E5AA8;height:${h}em;flex:1;font-size:${s}em">${ic("phone","#fff")}${t({en:"Call",hi:"कॉल"})}</span>`
+  : `<span class="k" style="background:#1E5AA8;height:${h}em;flex:1">${ic("phone","#fff")}</span>`;
+const vidBtn = (h, label, s) => label
+  ? `<span class="lk" style="background:#0F7A3E;height:${h}em;flex:1;font-size:${s}em">${ic("video","#fff")}${t({en:"Video",hi:"वीडियो"})}</span>`
+  : `<span class="k" style="background:#0F7A3E;height:${h}em;flex:1">${ic("video","#fff")}${waBadge}</span>`;
+const bar = `<div class="bar">${[
+  ["phone","#2E7D86",{en:"Phone",hi:"फ़ोन"}],["msg","#5B3B8C",{en:"Messages",hi:"मैसेज"}],["torch","#2B2A26",{en:"Torch",hi:"टॉर्च"}]
+].map(([i,c,l])=>`<span class="tile"><i style="background:${c}">${ic(i,"#fff")}</i>${t(l)}</span>`).join("")}
+  <span class="tile"><i class="sos" style="background:#B3261E">${ic("warn","#fff")}SOS</i>&nbsp;</span></div>`;
+
+function contacts(layout, s){
+  if (layout === "faces") return `<div class="list" style="display:grid;grid-template-columns:1fr 1fr;align-content:start">${PEOPLE.map(p=>`
+    <div class="c" style="flex-direction:column;padding:.6em;gap:.5em">${photo(p,8.4*Math.min(s,1.15))}<b style="font-size:${1.25*s}em">${t(p.name)}</b>
+    ${p.video?`<span class="lk" style="background:#0F7A3E;height:${3*s}em;width:100%;font-size:${.95*s}em">${ic("video","#fff")}${t({en:"Video",hi:"वीडियो"})}</span>`:""}</div>`).join("")}</div>`;
+  if (layout === "cards") return `<div class="list">${PEOPLE.map(p=>`
+    <div class="c" style="flex-direction:column;align-items:stretch;gap:.6em">
+      <div style="display:flex;gap:.7em;align-items:center">${photo(p,5*s)}<div><b style="font-size:${1.5*s}em">${t(p.name)}</b><div style="font-size:${1.1*s}em;opacity:.7">${t(p.rel)}</div></div></div>
+      <div style="display:flex;gap:.6em">${callBtn(4*s,true,1.1*s)}${p.video?vidBtn(4*s,true,1.1*s):""}</div></div>`).join("")}</div>`;
+  if (layout === "one") { const p = PEOPLE[1]; return `<div class="list" style="padding-bottom:0">
+    <div class="c" style="flex:1;flex-direction:column;gap:.6em;padding:1em">${photo(p,Math.min(17,15.5/s*1.05))}
+    <b style="font-size:${2*s}em">${t(p.name)} · ${t(p.rel)}</b>
+    <div style="display:flex;gap:.6em;width:100%">${callBtn(4.6*s,true,1.3*s)}${vidBtn(4.6*s,true,1.3*s)}</div></div>
+    <div style="text-align:center;font-size:1.05em;opacity:.7;font-weight:600">${t({en:"2 of 4 · swipe up for more",hi:"4 में से 2 · और के लिए ऊपर स्वाइप करें"})}</div></div>`; }
+  const h = 6.6*s;
+  return `<div class="list">${PEOPLE.map(p=>`<div class="c">${photo(p,h,true)}${callBtn(h)}${p.video?vidBtn(h):""}</div>`).join("")}</div>`;
+}
+const homeScreen = (o={}) => `<div class="scr${o.dark?" dark":""}">${status}${header}${contacts(o.layout||"classic", o.size||1)}${bar}${o.extra||""}</div>`;
+
+const dailyScene = `<svg viewBox="0 0 200 80" preserveAspectRatio="xMidYMid slice"><rect width="200" height="80" fill="#f6c66b"/><circle cx="150" cy="30" r="16" fill="#fff3d6"/>
+  <path d="M0 62Q50 40 100 58T200 50V80H0Z" fill="#7aa35a"/><path d="M0 70Q60 56 120 70T200 66V80H0Z" fill="#4f7d3c"/>
+  <g transform="translate(40 30) scale(.19)">${ART}</g><g transform="translate(92 38) scale(.15)"><circle cx="100" cy="100" r="30" fill="#D9A06F"/><path d="M60 240Q60 150 100 146Q140 150 140 240Z" fill="#E8A33D"/></g></svg>`;
+const page2 = `<div class="scr dark">${status}${header}<div class="daily">${dailyScene}</div><div class="grid3">${[
+  ["#ffffff",`<span style="width:62%;aspect-ratio:1;border-radius:22%;background:#25D366;display:grid;place-items:center">${ic("phone","#fff")}</span>`,{en:"WhatsApp",hi:"WhatsApp"}],
+  ["#C2552D",ic("play","#fff"),{en:"Videos",hi:"वीडियो"}],["#E8A33D",ic("fire","#fff"),{en:"Prayers",hi:"आरती"}],
+  ["#2E5E86",ic("tv","#fff"),{en:"TV",hi:"टीवी"}],["#6B6A1E",ic("radio","#fff"),{en:"Radio",hi:"रेडियो"}],["#ffffff",ic("sun","#E8A33D"),{en:"Weather",hi:"मौसम"}],
+  ["#2B2A26",ic("cam","#fff"),{en:"Camera",hi:"कैमरा"}],["#C2552D",ic("med","#fff"),{en:"Medicine",hi:"दवाई"}],["#1E5AA8",ic("mic","#fff"),{en:"Ask",hi:"पूछें"}],
+].map(([c,g,l])=>`<span class="tile"><i style="background:${c}">${g}</i>${t(l)}</span>`).join("")}</div><span class="homeb">${ic("home","#fff")}</span></div>`;
+
+const strip = `<svg viewBox="0 0 160 110" style="width:100%;height:100%"><rect width="160" height="110" fill="#e9e4d6"/><rect x="18" y="16" width="124" height="78" rx="12" fill="#c9ced6"/><rect x="18" y="16" width="124" height="78" rx="12" fill="none" stroke="#aab1bb" stroke-width="2"/>
+  ${[0,1,2,3].map(i=>[0,1].map(j=>`<ellipse cx="${42+i*25}" cy="${38+j*34}" rx="9" ry="12" fill="#f4f6f8" stroke="#9aa3ae"/><ellipse cx="${42+i*25}" cy="${38+j*34}" rx="5" ry="7" fill="${i===0&&j===0?"#c9ced6":"#E8A33D"}"/>`).join("")).join("")}</svg>`;
+/* The app's own reminder page: cream, sun or moon with the time, the tablet photo with the voice
+   badge, then "later" (clock) and "taken" (big tick). No words on it, just like the app. */
+const reminderScreen = (time = "9:00", night = false) => `<div class="scr" style="background:#FFF4DC">${status}
+  <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:1.6em 1.8em 2.2em">
+  <div style="display:flex;align-items:center;gap:1em"><span style="width:5em;height:5em">${night ? ic("moon","#5B6B9A") : ic("sun","#E8A33D")}</span><b style="font-size:5.6em;font-weight:800;line-height:1">${time}</b></div>
+  <span style="position:relative;width:100%;height:24em;border-radius:2.6em;overflow:hidden;background:#fff;display:block">${strip}
+    <span style="position:absolute;top:1em;right:1em;width:5em;height:5em;border-radius:2.5em;background:#1E5AA8;display:grid;place-items:center">${ic("vol","#fff").replace("<svg",'<svg style="width:2.8em;height:2.8em"')}</span></span>
+  <div style="display:flex;gap:1.4em;width:100%"><span class="k" style="background:#E2DCCD;width:9em;height:12em;flex:none">${ic("alarm","#1B1B18").replace("<svg",'<svg style="width:4.6em;height:4.6em"')}</span>
+  <span class="k" style="background:#0F7A3E;flex:1;height:12em">${ic("check","#fff").replace("<svg",'<svg style="width:8em;height:8em"')}</span></div></div></div>`;
+const reminder = reminderScreen();
+const sos = `<div class="scr" style="background:#5C0F0B;color:#fff">${status}<div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:2em 1.6em 2.4em">
+  <span style="width:14em;height:14em;margin-top:2em">${ic("warn","#fff")}</span>
+  <b style="font-size:1.6em;text-align:center">${t({en:"Call family for help?",hi:"मदद के लिए परिवार को कॉल करें?"})}</b>
+  <div style="display:flex;gap:1.2em;width:100%"><span class="k" style="background:#8A817A;width:8em;height:11em;flex:none">${ic("close","#fff")}</span><span class="k" style="background:#0F7A3E;flex:1;height:11em">${ic("phone","#fff").replace("<svg",'<svg style="width:5em;height:5em"')}</span></div></div></div>`;
+const G = `<svg viewBox="0 0 48 48" style="width:2em;height:2em"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>`;
+const signin = `<div class="scr">${status}<div style="flex:1;display:flex;align-items:flex-end;justify-content:center;padding:0 2em"><svg viewBox="0 0 260 270" style="width:100%"><circle cx="130" cy="150" r="118" fill="#E8A33D" opacity=".18"/><circle cx="130" cy="150" r="84" fill="#E8A33D" opacity=".28"/>${ART}</svg></div>
+  <div style="background:#fff;border-radius:3em 3em 0 0;padding:1.8em 1.6em 2.4em;display:flex;flex-direction:column;align-items:center;gap:.8em;text-align:center">
+  <span style="width:4.4em;height:4.4em;border-radius:1.2em;background:#1E5AA8;display:grid;place-items:center">${ic("phone","#fff").replace("<svg",'<svg style="width:2.6em;height:2.6em"')}</span>
+  <b style="font-size:2.4em;font-weight:800">${t({en:"Saral Phone",hi:"सरल फ़ोन"})}</b><span style="font-size:1.4em">${t({en:"Sign in one time to start.",hi:"शुरू करने के लिए एक बार साइन इन करें।"})}</span>
+  <span style="display:flex;align-items:center;gap:.8em;background:#1E5AA8;color:#fff;border-radius:1.6em;height:5.4em;width:100%;padding:0 1em;font-weight:700;font-size:1.3em"><span style="width:3.4em;height:3.4em;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none">${G}</span>${t({en:"Sign in with Google",hi:"Google से साइन इन"})}</span>
+  <span style="font-size:1.1em;opacity:.7">${t({en:"Need help? Ask your family.",hi:"मदद चाहिए? परिवार से पूछें।"})}</span></div></div>`;
+const tour = homeScreen({extra:`<div class="spot" style="right:.9em;bottom:1.2em;width:6.6em;height:8.6em"></div>
+  <div class="tcard" style="bottom:12em">
+  <b><i>${ic("warn","#fff")}</i>${t({en:"SOS for emergencies",hi:"मुश्किल में SOS"})}</b>
+  <p>${t({en:"Press SOS, then the big green button, to call family for help.",hi:"SOS दबाएँ, फिर बड़ा हरा बटन, परिवार को मदद के लिए कॉल होगा।"})}</p>
+  <div class="tnav"><span>${t({en:"Skip tour",hi:"टूर छोड़ें"})}</span><span>4/6</span><span>${t({en:"Next",hi:"आगे"})}</span></div></div>`});
+
+const SCREENS = [
+  [homeScreen(), {en:"Home: family first, one tap to call",hi:"होम: सबसे पहले परिवार, एक टच में कॉल"}],
+  [homeScreen({layout:"one",dark:true}), {en:"One person per screen, swipe for the next",hi:"एक स्क्रीन पर एक व्यक्ति, अगले के लिए स्वाइप"}],
+  [page2, {en:"Page 2: TV, prayers, radio and more",hi:"पेज 2: टीवी, आरती, रेडियो और बहुत कुछ"}],
+  [reminder, {en:"Medicine reminder with the tablet's photo",hi:"गोली की फ़ोटो के साथ दवाई की याद"}],
+  [sos, {en:"SOS: one more tap calls the family",hi:"SOS: एक और टच, और परिवार को कॉल"}],
+  [tour, {en:"A short tour on the first day",hi:"पहले दिन एक छोटा सा टूर"}],
+  [signin, {en:"Sign in once with Google",hi:"Google से बस एक बार साइन इन"}],
+];
+document.querySelector('[data-screen="hero"]').innerHTML = homeScreen();
+const rail = document.querySelector("[data-rail]");
+rail.innerHTML = SCREENS.map(([s,c])=>`<figure><div class="phone">${s}</div><figcaption>${t(c)}</figcaption></figure>`).join("");
+const slide = d => { const f = rail.querySelector("figure"); rail.scrollBy({left: d*(f.offsetWidth+28), behavior:"smooth"}); };
+document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => slide(+b.dataset.step)));
+rail.addEventListener("keydown", e => { if (e.key==="ArrowRight") {e.preventDefault();slide(1)} if (e.key==="ArrowLeft") {e.preventDefault();slide(-1)} });
+
+/* ------------------------------------------------------------ try it */
+const tryState = {layout:"classic", size:1, theme:"light"};
+const tryPhone = document.querySelector('[data-screen="try"]');
+const drawTry = () => tryPhone.innerHTML = homeScreen({layout:tryState.layout, size:tryState.size, dark:tryState.theme==="dark"});
+document.querySelectorAll("[data-group]").forEach(g => g.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x===b));
+  const k = g.dataset.group; tryState[k] = k==="size" ? +b.dataset.v : b.dataset.v; drawTry();
+}));
+drawTry();
+
+/* ------------------------------------------------------------ before / after */
+const COMPARE = [
+  {task:{en:"Video call your grandson",hi:"पोते को वीडियो कॉल"}, steps:[["Find WhatsApp","WhatsApp ढूँढें"],["Open it","खोलें"],["Search his name","नाम खोजें"],["Open the chat","चैट खोलें"],["Find the video icon","वीडियो आइकन ढूँढें"],["Confirm the call","कॉल कन्फ़र्म करें"]],
+   one:{en:"Tap the green button under his photo",hi:"उसकी फ़ोटो के नीचे हरा बटन दबाएँ"}, icon:"video"},
+  {task:{en:"Call your son",hi:"बेटे को कॉल"}, steps:[["Open the phone app","फ़ोन ऐप खोलें"],["Open contacts","कॉन्टैक्ट खोलें"],["Search his name","नाम खोजें"],["Tap the name","नाम दबाएँ"],["Tap call","कॉल दबाएँ"]],
+   one:{en:"Tap the blue Call button next to his photo",hi:"उसकी फ़ोटो के पास नीला कॉल बटन दबाएँ"}, icon:"phone"},
+  {task:{en:"Take the right tablet on time",hi:"सही समय पर सही गोली"}, steps:[["Hear an alarm","अलार्म सुनें"],["Remember what it was for","याद करें किसलिए था"],["Find the prescription","पर्चा ढूँढें"],["Pick the tablet","गोली चुनें"]],
+   one:{en:"See the tablet's photo and hear a family voice say it",hi:"गोली की फ़ोटो देखें, अपनों की आवाज़ में सुनें"}, icon:"med"},
+];
+document.querySelector("[data-compare]").innerHTML = COMPARE.map(r => `<div class="row">
+  <h3>${t(r.task)} <b>${r.steps.length} → <em>1</em></b></h3>
+  <div class="side"><span>${t({en:"Normal phone",hi:"आम फ़ोन"})}</span><ol class="steps">${r.steps.map((s,i)=>`<li><i>${i+1}</i>${t({en:s[0],hi:s[1]})}</li>`).join("")}</ol></div>
+  <div class="side"><span>${t({en:"Saral Phone",hi:"सरल फ़ोन"})}</span><div class="one"><i>${ic(r.icon,"#fff")}</i><p>${t(r.one)}</p></div></div></div>`).join("");
+
+/* ------------------------------------------------------------ features */
+const btn = (c, i, w, h) => `<span class="mb" style="background:${c};width:${w}px;height:${h}px">${ic(i,"#fff")}</span>`;
+const av = (p, s, ring) => `<span class="av${ring?" ring":""}" style="width:${s}px;height:${s}px">${avatar(p.av)}</span>`;
+const FEATS = [
+  ["#dfe9f7", `<div class="mini">${av(PEOPLE[0],84)}${btn("#1E5AA8","phone",84,84)}</div>`, {en:"Call with one tap",hi:"एक टच में कॉल"}, {en:"Big family photos, each with a blue Call button beside it.",hi:"परिवार की बड़ी फ़ोटो, साथ में नीला कॉल बटन।"}],
+  ["#dcefe2", `<div class="mini">${av(PEOPLE[2],84)}<span class="mb" style="background:#0F7A3E;width:84px;height:84px;position:relative">${ic("video","#fff")}<span style="position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:7px;background:#25D366;display:grid;place-items:center">${ic("phone","#fff").replace("<svg",'<svg style="width:15px;height:15px"')}</span></span></div>`, {en:"WhatsApp video, no searching",hi:"बिना खोजे WhatsApp वीडियो"}, {en:"The green button starts a video call straight away.",hi:"हरा बटन सीधे वीडियो कॉल शुरू कर देता है।"}],
+  ["#f6c66b", `<span style="width:88%;height:120px;border-radius:18px;overflow:hidden;display:block">${dailyScene}</span>`, {en:"A family photo every day",hi:"हर दिन एक पारिवारिक फ़ोटो"}, {en:"Page 2 shows a different family photo each day. Tap it to see it big.",hi:"पेज 2 पर रोज़ एक नई पारिवारिक फ़ोटो। दबाएँ और बड़ी देखें।"}],
+  ["#5C0F0B", `<div class="mini">${btn("#B3261E","warn",78,88)}<span style="color:#fff;font-size:28px">→</span>${btn("#0F7A3E","phone",96,88)}</div>`, {en:"SOS for bad days",hi:"मुश्किल में SOS"}, {en:"Press SOS, then the big green button, and the family gets a call.",hi:"SOS दबाएँ, फिर बड़ा हरा बटन, और परिवार को कॉल जाता है।"}],
+  ["#f8e3cf", `<div class="mini" style="background:#FFF4DC;border-radius:18px;padding:12px 16px;color:#1B1B18;gap:14px;box-shadow:0 4px 14px rgba(0,0,0,.08)"><span style="width:74px;height:56px;border-radius:12px;overflow:hidden;display:block">${strip}</span><b style="font:800 30px 'Baloo 2';line-height:1">9:00</b><span class="mb" style="background:#1E5AA8;width:40px;height:40px;border-radius:50%">${ic("vol","#fff").replace("<svg",'<svg style="width:22px;height:22px"')}</span></div>`, {en:"Medicine reminders in your voice",hi:"आपकी आवाज़ में दवाई की याद"}, {en:"The tablet's photo, the time, and your own recorded message. <a href=\"#medicine\">See how it works</a>",hi:"गोली की फ़ोटो, समय, और आपका रिकॉर्ड किया संदेश। <a href=\"#medicine\">कैसे काम करता है</a>"}],
+  ["#e3e0f3", `<div class="mini">${av(PEOPLE[0],80)}<span style="font-size:15px;font-weight:700;color:#5B3B8C;text-align:center;line-height:1.2">${t({en:"hold",hi:"दबाकर रखें"})}<br>→</span><span class="mb" style="background:#5B3B8C;width:70px;height:70px;border-radius:50% 50% 50% 0;transform:rotate(-45deg)"><span style="transform:rotate(45deg);display:grid">${ic("pin","#fff")}</span></span></div>`, {en:"Send where you are",hi:"अपनी लोकेशन भेजें"}, {en:"Hold a family photo and your location goes to that person.",hi:"परिवार की फ़ोटो दबाकर रखें, आपकी लोकेशन उन्हें चली जाती है।"}],
+  ["#f3e6c8", `<div style="display:grid;grid-template-columns:repeat(4,46px);gap:8px">${[["#E8A33D","fire"],["#2E5E86","tv"],["#6B6A1E","radio"],["#C2552D","play"],["#2B2A26","cam"],["#C2552D","med"],["#1E5AA8","mic"],["#2E7D86","sun"]].map(([c,i])=>`<span class="mb" style="background:${c};width:46px;height:46px;border-radius:12px">${ic(i,"#fff").replace("<svg",'<svg style="width:24px;height:24px"')}</span>`).join("")}</div>`, {en:"TV, prayers, radio, weather",hi:"टीवी, आरती, रेडियो, मौसम"}, {en:"Page 2 holds what they enjoy, each one a single tap away.",hi:"पेज 2 पर उनकी पसंद की चीज़ें, हर एक बस एक टच में।"}],
+  ["#dfe9f7", `<div class="mini" style="align-items:flex-end;gap:14px;color:#1E5AA8;font:800 1px 'Baloo 2'">${[26,38,54,72].map(s=>`<span style="font-size:${s}px;line-height:.9">A</span>`).join("")}</div>`, {en:"Sized for their eyes",hi:"आँखों के हिसाब से बड़ा"}, {en:"Seven layouts and four sizes, from roomy to extra large.",hi:"सात लेआउट और चार साइज़, आरामदायक से बहुत बड़े तक।"}],
+  ["#e6e3dc", `<div class="mini" style="gap:12px"><b style="font:800 52px 'Baloo 2';color:#1B1B18">9:41</b><span class="mb" style="background:#5B3B8C;width:64px;height:64px;border-radius:50%">${ic("lock","#fff")}</span></div>`, {en:"Locked by the family",hi:"चाबी परिवार के पास"}, {en:"Setup opens only with a PIN, so nothing changes by mistake.",hi:"सेटअप सिर्फ़ PIN से खुलता है, ताकि गलती से कुछ न बदले।"}],
+];
+document.querySelector("[data-feats]").innerHTML = FEATS.map(([bg,v,h,p]) => `<article class="feat"><div class="viz" style="background:${bg}">${v}</div><h3>${t(h)}</h3><p>${t(p)}</p></article>`).join("");
+
+/* ------------------------------------------------------------ medicine */
+document.querySelector('[data-screen="med"]').innerHTML = reminderScreen();
+const wave = (n, c) => `<span class="wave">${Array.from({length:n}, (_, i) => `<i style="height:${6 + Math.round(10 * Math.abs(Math.sin(i * 1.7 + c)))}px"></i>`).join("")}</span>`;
+const MSTEPS = [
+  [`<span style="display:flex;align-items:center;gap:10px"><span class="mb" style="background:#2B2A26;width:46px;height:46px">${ic("cam","#fff")}</span><span style="width:76px;height:56px;border-radius:12px;overflow:hidden;display:block">${strip}</span></span>`, "#f1e6cf",
+   {en:"Photo of the tablet strip",hi:"गोली के पत्ते की फ़ोटो"}, {en:"So they see exactly which tablet to take.",hi:"ताकि साफ़ दिखे कि कौन सी गोली लेनी है।"}],
+  [`<span style="display:flex;align-items:center;gap:10px"><span class="mb" style="background:#B3261E;width:46px;height:46px;border-radius:50%">${ic("mic","#fff")}</span><span style="display:flex;gap:3px;align-items:center">${Array.from({length:12},(_,i)=>`<i style="width:4px;height:${8+Math.round(22*Math.abs(Math.sin(i*1.3)))}px;border-radius:2px;background:#B3261E;display:block"></i>`).join("")}</span></span>`, "#f6dedb",
+   {en:"Record your voice",hi:"अपनी आवाज़ रिकॉर्ड करें"}, {en:"“Time for your BP tablet”, in a voice they know and trust.",hi:"“BP की गोली ले लो”, जानी-पहचानी आवाज़ में।"}],
+  [`<span style="display:flex;align-items:center;gap:10px"><b style="font:800 40px 'Baloo 2';color:#1B1B18">9:00</b><span class="mb" style="background:#1E5AA8;width:46px;height:46px;border-radius:50%">${ic("repeat","#fff")}</span></span>`, "#dfe9f7",
+   {en:"Pick the time",hi:"समय चुनें"}, {en:"It rings at that time every day.",hi:"हर दिन उसी समय बजता है।"}],
+];
+document.querySelector("[data-msteps]").innerHTML = MSTEPS.map(([v,bg,h,p]) => `<li><div class="viz" style="background:${bg}">${v}</div><b>${t(h)}</b><p>${t(p)}</p></li>`).join("");
+const MLIST = [
+  ["power","#1E5AA8",{en:"The screen turns on by itself",hi:"स्क्रीन ख़ुद चालू होती है"},{en:"Even on a locked phone, the reminder fills the whole screen.",hi:"लॉक फ़ोन पर भी रिमाइंडर पूरी स्क्रीन पर आता है।"}],
+  ["vol","#5B3B8C",{en:"Your voice keeps playing",hi:"आपकी आवाज़ बजती रहती है"},{en:"It repeats until they respond. With no recording, an alarm rings.",hi:"जवाब मिलने तक बार-बार बजती है। रिकॉर्डिंग न हो तो अलार्म बजता है।"}],
+  ["check","#0F7A3E",{en:"One big tick when taken",hi:"ली तो एक बड़ा टिक"},{en:"It stops the sound and clears the notification.",hi:"आवाज़ बंद और नोटिफ़िकेशन भी हट जाता है।"}],
+  ["alarm","#8A6A2E",{en:"A clock button for later",hi:"बाद के लिए घड़ी बटन"},{en:"Busy right now? It reminds them again in 10 minutes.",hi:"अभी व्यस्त हैं? 10 मिनट बाद फिर याद दिलाता है।"}],
+  ["repeat","#2E7D86",{en:"Every day, even after a restart",hi:"हर दिन, रीस्टार्ट के बाद भी"},{en:"Reminders set themselves again when the phone restarts. No internet needed.",hi:"फ़ोन रीस्टार्ट हो तो रिमाइंडर अपने-आप फिर लग जाते हैं। इंटरनेट की ज़रूरत नहीं।"}],
+  ["edit","#C2552D",{en:"Change them without the PIN",hi:"बिना PIN के बदलें"},{en:"The Medicine button on page 2 opens the list: add, edit, test now or switch off.",hi:"पेज 2 का दवाई बटन सूची खोलता है: जोड़ें, बदलें, अभी टेस्ट करें या बंद करें।"}],
+];
+document.querySelector("[data-mlist]").innerHTML = MLIST.map(([i,c,h,p]) => `<li><span class="ic" style="background:${c}">${ic(i,"#fff")}</span><div><b>${t(h)}</b><p>${t(p)}</p></div></li>`).join("");
+/* Tablets drawn simply: a round tablet with a score line, or a two-colour capsule. */
+const tablet = (c, n) => Array.from({length:n}, () => `<svg viewBox="0 0 40 40" style="width:34px;height:34px"><circle cx="20" cy="20" r="15" fill="${c}" stroke="rgba(0,0,0,.15)"/><path d="M9 20h22" stroke="rgba(0,0,0,.18)" stroke-width="2"/><ellipse cx="14" cy="13" rx="5" ry="3" fill="#fff" opacity=".45"/></svg>`).join("");
+const capsule = (a, b) => `<svg viewBox="0 0 60 30" style="width:56px;height:28px"><rect x="2" y="3" width="56" height="24" rx="12" fill="${b}"/><path d="M14 3h16v24H14A12 12 0 0 1 14 3z" fill="${a}"/><rect x="2" y="3" width="56" height="24" rx="12" fill="none" stroke="rgba(0,0,0,.15)"/><rect x="8" y="7" width="18" height="4" rx="2" fill="#fff" opacity=".45"/></svg>`;
+const PILLS = [
+  ["7:30",{en:"am",hi:"सुबह"},false,tablet("#ffffff",1),{en:"Thyroid tablet",hi:"थायरॉइड की गोली"},{en:"Empty stomach, with water",hi:"खाली पेट, पानी के साथ"},{en:"“Your thyroid tablet, please”",hi:"“थायरॉइड की गोली”"}],
+  ["9:00",{en:"am",hi:"सुबह"},false,tablet("#E8A33D",1),{en:"BP tablet",hi:"BP की गोली"},{en:"After breakfast",hi:"नाश्ते के बाद"},{en:"“Time for your BP tablet”",hi:"“BP की गोली ले लो”"}],
+  ["2:00",{en:"pm",hi:"दोपहर"},false,tablet("#f2a7b8",1)+tablet("#f2a7b8",1),{en:"Sugar tablets",hi:"शुगर की गोलियाँ"},{en:"2 after lunch",hi:"खाने के बाद 2"},{en:"“Two tablets after lunch”",hi:"“खाने के बाद दो गोली”"}],
+  ["9:30",{en:"pm",hi:"रात"},true,capsule("#1E5AA8","#e8eef7"),{en:"Calcium",hi:"कैल्शियम"},{en:"After dinner",hi:"रात के खाने के बाद"},{en:"“Take your calcium, Mum”",hi:"“कैल्शियम ले लो, माँ”"}],
+];
+document.querySelector("[data-pills]").innerHTML = PILLS.map(([tm,ap,night,pic,h,p,v],k) => `<li>
+  <div class="top">${night ? ic("moon","#5B6B9A") : ic("sun","#E8A33D")}<time>${tm}<small>${t(ap)}</small></time></div>
+  <div class="tab">${pic}</div><b>${t(h)}</b><p>${t(p)}</p>
+  <span class="voice">${ic("vol","#1E5AA8")}${wave(9,k)}<span>${t(v)}</span></span></li>`).join("");
+
+/* ------------------------------------------------------------ a day */
+const DAY = [
+  ["6:30",{en:"am",hi:"सुबह"},"#E8A33D","fire",{en:"Morning prayers",hi:"सुबह की आरती"},{en:"One tap on Prayers and the morning prayer plays.",hi:"आरती बटन दबाते ही सुबह की आरती शुरू।"}],
+  ["9:00",{en:"am",hi:"सुबह"},"#C2552D","med",{en:"BP tablet",hi:"BP की गोली"},{en:"The tablet's photo fills the screen and Rahul's voice says “Time for your BP tablet”.",hi:"गोली की फ़ोटो पूरी स्क्रीन पर, और राहुल की आवाज़: “BP की गोली ले लो”।"}],
+  ["2:00",{en:"pm",hi:"दोपहर"},"#C2552D","med",{en:"Sugar tablet after lunch",hi:"खाने के बाद शुगर की गोली"},{en:"A second reminder with its own photo, so the right strip is never in doubt.",hi:"दूसरा रिमाइंडर, अपनी अलग फ़ोटो के साथ, ताकि सही पत्ते पर कोई शक न रहे।"}],
+  ["4:00",{en:"pm",hi:"शाम"},"#0F7A3E","video",{en:"Video with Aarav",hi:"आरव से वीडियो कॉल"},{en:"The green button under his photo, and he is on the screen.",hi:"उसकी फ़ोटो के नीचे हरा बटन, और वह स्क्रीन पर।"}],
+  ["8:00",{en:"pm",hi:"रात"},"#2E5E86","tv",{en:"Evening TV show",hi:"शाम का सीरियल"},{en:"The TV button opens the favourite channel.",hi:"टीवी बटन से पसंदीदा चैनल खुलता है।"}],
+  ["24×7",{en:"any time",hi:"कभी भी"},"#5C0F0B","warn",{en:"If something feels wrong",hi:"अगर कुछ ठीक न लगे"},{en:"SOS, then the green button, calls the family.",hi:"SOS, फिर हरा बटन, और परिवार को कॉल।"}],
+];
+document.querySelector("[data-day]").innerHTML = DAY.map(([tm,ap,c,i,h,p]) => `<li><time>${tm}<small>${t(ap)}</small></time><span class="ic" style="background:${c}">${ic(i,"#fff")}</span><div><h3>${t(h)}</h3><p>${t(p)}</p></div></li>`).join("");
+
+/* ------------------------------------------------------------ setup route */
+const ROUTE = [
+  ["#1E5AA8","down",{en:"Install Saral Phone",hi:"सरल फ़ोन इंस्टॉल करें"},{en:"On their own Android 8+ phone.",hi:"उनके अपने Android 8+ फ़ोन पर।"}],
+  ["#C2552D","lock",{en:"Sign in once",hi:"एक बार साइन इन"},{en:"With a Google account. It is not asked again.",hi:"Google खाते से। दोबारा नहीं पूछा जाता।"}],
+  ["#0F7A3E","people",{en:"Add the family",hi:"परिवार जोड़ें"},{en:"Import from contacts, add photos, choose who SOS calls.",hi:"कॉन्टैक्ट से जोड़ें, फ़ोटो लगाएँ, चुनें कि SOS किसे कॉल करे।"}],
+  ["#E8A33D","home",{en:"Hand it over",hi:"फ़ोन सौंप दें"},{en:"A short tour shows them around. You keep the PIN.",hi:"छोटा सा टूर सब दिखा देता है। PIN आपके पास रहता है।"}],
+];
+document.querySelector("[data-route]").innerHTML = ROUTE.map(([c,i,h,p]) => `<li><span class="st" style="background:${c}">${ic(i,"#fff")}</span><div><h3>${t(h)}</h3><p>${t(p)}</p></div></li>`).join("");
+
+/* ------------------------------------------------------------ language */
+const options = [...document.querySelectorAll("#fWho option")];
+options.forEach(o => o.dataset.en = o.textContent);
+function setLang(l){
+  document.documentElement.lang = l;
+  document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang===l));
+  options.forEach(o => o.textContent = l==="hi" ? o.dataset.hi : o.dataset.en);
+  try { localStorage.setItem("saral-lang", l); } catch {}
+}
+let saved = null; try { saved = localStorage.getItem("saral-lang"); } catch {}
+setLang(saved || ((navigator.language||"").startsWith("hi") ? "hi" : "en"));
+document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+/* ------------------------------------------------------------ enquiry */
+// Every Enquire button brings the visitor to the Google Form section.
+const enq = document.getElementById("enquiry");
+document.querySelectorAll("[data-enquire]").forEach(b => b.addEventListener("click", () => {
+  enq.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+}));
+
+}
+</script>
+</body>
+</html>
