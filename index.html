@@ -44,6 +44,21 @@ a{color:inherit}
 .btn svg{width:22px;height:22px}
 .go{background:var(--mari);color:#231703}
 .ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.get{background:var(--green);color:#fff}
+/* Download: APK now, Google Play later. html.onplay is set when APP.play has an address. */
+html:not(.onplay) .play,html.onplay .apk{display:none}
+.dl{background:#ffffff}
+.dlgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.dlcopy{display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.btn.big{min-height:64px;font-size:21px;padding:0 30px}
+.btn.big svg{width:28px;height:28px}
+.isteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.isteps li{background:var(--bg);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.isteps i{width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;font:800 18px "Baloo 2",sans-serif;font-style:normal;display:grid;place-items:center}
+.isteps b{font-size:18px;line-height:1.3}
+.isteps p{font-size:15px;color:var(--soft)}
+@media(max-width:860px){.dlgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.isteps{grid-template-columns:minmax(0,1fr)}}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:var(--hero);color:#fff;padding:10px max(5vw,16px)}
 nav .wrap{display:flex;align-items:center;gap:20px}
@@ -268,6 +283,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <div class="links">
       <a href="#features"><span class="en">Features</span><span class="hi">सुविधाएँ</span></a>
       <a href="#medicine"><span class="en">Medicine</span><span class="hi">दवाई</span></a>
+      <a href="#download"><span class="en">Download</span><span class="hi">डाउनलोड</span></a>
       <a href="#screens"><span class="en">Screens</span><span class="hi">स्क्रीन</span></a>
       <a href="#day"><span class="en">A day</span><span class="hi">दिनचर्या</span></a>
       <a href="#setup"><span class="en">Setup</span><span class="hi">सेटअप</span></a>
@@ -287,8 +303,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
       <h1><span class="en">A phone your parents can use on their own.</span><span class="hi">ऐसा फ़ोन, जिसे <span style="white-space:nowrap">माँ-पापा</span> ख़ुद चला सकें।</span></h1>
       <p class="lede"><span class="en">Saral Phone turns any Android phone into big family photos and big buttons. One tap to call, a video call without searching, medicine reminders that speak up, and an SOS button for bad days.</span><span class="hi">सरल फ़ोन किसी भी Android फ़ोन को बड़ी पारिवारिक फ़ोटो और बड़े बटन वाला बना देता है। एक टच में कॉल, बिना खोजे वीडियो कॉल, बोलकर याद दिलाने वाले दवाई रिमाइंडर, और मुश्किल समय के लिए SOS बटन।</span></p>
       <div class="cta">
+        <a class="btn get" href="#download" data-get><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg><span class="en"><span class="apk">Download the app</span><span class="play">Get it on Google Play</span></span><span class="hi"><span class="apk">ऐप डाउनलोड करें</span><span class="play">Google Play से लें</span></span></a>
         <button class="btn go" type="button" data-enquire><span class="en">Enquire now</span><span class="hi">अभी पूछताछ करें</span></button>
-        <a class="btn ghost" href="#screens"><span class="en">See the screens</span><span class="hi">स्क्रीन देखें</span></a>
       </div>
       <ul class="facts">
         <li><svg viewBox="0 0 24 24"><path fill="currentColor" d="M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><span class="en">Any Android 8+ phone</span><span class="hi">कोई भी Android 8+ फ़ोन</span></li>
@@ -415,6 +431,24 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
   </div>
 </section>
 
+<section class="band dl" id="download">
+  <div class="wrap dlgrid">
+    <div class="dlcopy">
+      <h2><span class="en">Get Saral Phone</span><span class="hi">सरल फ़ोन पाएँ</span></h2>
+      <p class="lede apk"><span class="en">Download the app straight from here. It is coming to Google Play soon; until then, install it in four steps.</span><span class="hi">ऐप सीधे यहीं से डाउनलोड करें। यह जल्द Google Play पर आएगा; तब तक चार आसान कदम में इंस्टॉल करें।</span></p>
+      <p class="lede play"><span class="en">Saral Phone is on Google Play. Install it like any other app.</span><span class="hi">सरल फ़ोन Google Play पर है। किसी भी दूसरे ऐप की तरह इंस्टॉल करें।</span></p>
+      <a class="btn get big" href="#download" data-get><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg><span class="en"><span class="apk">Download for Android</span><span class="play">Get it on Google Play</span></span><span class="hi"><span class="apk">Android के लिए डाउनलोड करें</span><span class="play">Google Play से लें</span></span></a>
+      <p class="note apk" data-apkinfo></p>
+    </div>
+    <ol class="isteps apk">
+      <li><i>1</i><b><span class="en">Download</span><span class="hi">डाउनलोड करें</span></b><p><span class="en">Tap the button on the phone that will use Saral Phone.</span><span class="hi">जिस फ़ोन पर सरल फ़ोन चलाना है, उसी पर बटन दबाएँ।</span></p></li>
+      <li><i>2</i><b><span class="en">Open the file</span><span class="hi">फ़ाइल खोलें</span></b><p><span class="en">When the download finishes, tap “Open”, or find it in the Downloads folder.</span><span class="hi">डाउनलोड पूरा होने पर “Open” दबाएँ, या Downloads फ़ोल्डर में ढूँढें।</span></p></li>
+      <li><i>3</i><b><span class="en">Allow this one install</span><span class="hi">इस इंस्टॉल की अनुमति दें</span></b><p><span class="en">Android asks once: tap Settings, turn on “Allow from this source” for your browser, and go back.</span><span class="hi">Android एक बार पूछेगा: Settings दबाएँ, अपने ब्राउज़र के लिए “Allow from this source” चालू करें, और वापस आएँ।</span></p></li>
+      <li><i>4</i><b><span class="en">Install and open</span><span class="hi">इंस्टॉल करें और खोलें</span></b><p><span class="en">Tap Install. If Google Play Protect offers to scan the app, let it scan, then open Saral Phone.</span><span class="hi">Install दबाएँ। अगर Google Play Protect ऐप स्कैन करने को कहे, तो स्कैन होने दें, फिर सरल फ़ोन खोलें।</span></p></li>
+    </ol>
+  </div>
+</section>
+
 <section class="band" id="faq" style="padding-top:0">
   <div class="wrap">
     <h2><span class="en">Questions families ask</span><span class="hi">परिवार अक्सर पूछते हैं</span></h2>
@@ -434,7 +468,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-bet
     <div>
       <h2><span class="en">Bring Saral Phone home</span><span class="hi">सरल फ़ोन घर लाएँ</span></h2>
       <p class="lede"><span class="en">Tell us a little about your family and we will get back to you.</span><span class="hi">अपने परिवार के बारे में थोड़ा बताइए, हम आपसे संपर्क करेंगे।</span></p>
-      <div class="cta"><button class="btn go" type="button" data-enquire><span class="en">Send an enquiry</span><span class="hi">पूछताछ भेजें</span></button></div>
+      <div class="cta">
+        <a class="btn get" href="#download" data-get><svg viewBox="0 0 24 24"><path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg><span class="en"><span class="apk">Download the app</span><span class="play">Get it on Google Play</span></span><span class="hi"><span class="apk">ऐप डाउनलोड करें</span><span class="play">Google Play से लें</span></span></a>
+        <button class="btn go" type="button" data-enquire><span class="en">Send an enquiry</span><span class="hi">पूछताछ भेजें</span></button>
+      </div>
     </div>
     <svg class="elders2" viewBox="0 0 260 270" data-art aria-hidden="true"></svg>
   </div>
@@ -746,6 +783,26 @@ document.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click"
 /* ------------------------------------------------------------ enquiry */
 // Every Enquire button brings the visitor to the Google Form section.
 const enq = document.getElementById("enquiry");
+/* ------------------------------------------------------------ download
+   Until the app is on Google Play, the buttons download the APK kept beside this page.
+   Once it is listed, put its Play Store address in "play": every Download button then
+   becomes "Get it on Google Play" and the install steps are hidden. */
+const APP = {
+  apk: "download/saral-phone.apk",
+  version: "1.1",
+  size: "2.4 MB",
+  play: "", // e.g. https://play.google.com/store/apps/details?id=com.saralphone.launcher
+};
+document.documentElement.classList.toggle("onplay", !!APP.play);
+document.querySelectorAll("[data-get]").forEach(a => {
+  // The hero and closing buttons first scroll to the steps; the big button in the section downloads.
+  const inSection = !!a.closest("#download");
+  if (APP.play) { a.href = APP.play; a.target = "_blank"; a.rel = "noopener"; }
+  else if (inSection) { a.href = APP.apk; a.setAttribute("download", "saral-phone.apk"); }
+});
+document.querySelector("[data-apkinfo]").innerHTML =
+  t({en:`Version ${APP.version} · ${APP.size} · Android 8.0 or newer · free`, hi:`वर्ज़न ${APP.version} · ${APP.size} · Android 8.0 या नया · मुफ़्त`});
+
 document.querySelectorAll("[data-enquire]").forEach(b => b.addEventListener("click", () => {
   enq.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
 }));
